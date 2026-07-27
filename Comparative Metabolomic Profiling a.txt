@@ -1,0 +1,235 @@
+Comparative Metabolomic Profiling and Biomarker Discovery in Cancer vs. Healthy Controls Using MetaboAnalyst 6.0
+
+
+This project performed an untargeted comparative metabolomics analysis on 77 urine concentration profiles from cancer patients and healthy controls using MetaboAnalyst 6.0. The objective was to isolate key urinary chemical biomarkers discriminating the two groups and identify altered metabolic pathways.
+
+
+Step-by-Step Guide to Doing the Project
+
+step-1
+Open the Tool in Your Browser
+
+Go to metaboanalyst.ca. Click on the module named "Statistical Analysis (One-factor)". This opens the main analytical workspace
+
+
+Under Upload your data, you do not need to upload anything from your laptop.
+
+Select "Try our test data", choose the dataset named (Cancer vs. Healthy): Choose the first radio button (Concentrations - 77 urine samples from cancer patients vs. control).
+
+
+lick the blue Submit button at the bottom of your screen.
+
+Data Integrity Check Page: MetaboAnalyst will check the data format. Simply click Proceed.
+
+Normalization Page:
+
+Under Data Transformation, select Log Transformation.
+
+Under Data Scaling, select Pareto Scaling.
+
+Click Normalize, then click Proceed.
+
+
+or
+
+On the Normalization page:
+
+Under Data Transformation, select Log Transformation (this normalizes raw metabolite levels).
+
+Under Data Scaling, select Pareto Scaling (this gives equal weight to both rare and abundant metabolites).
+
+Click Normalize, then click Proceed.
+
+
+
+
+
+
+
+
+Statistics Menu: You will land on the analysis dashboard. On the left sidebar (under Statistics)
+
+1.Click PLS-DA $\rightarrow$ click 2D Image to see how your groups separate.
+
+
+2.Click Volcano Plot or ANOVA (if using 3+ groups) to find the top key chemical compounds.
+
+3.Click Heatmap to generate your main visualization image.
+
+
+
+or
+
+
+Step 3: Visualizing the Results (Generating Your Figures
+
+
+1. Group Separation Plot (PLS-DA)
+Click PLS-DA in the left menu.
+
+Click 2D Image.
+
+What you see: A scatter plot with two distinct colored groups. This visually proves that cancer patients and healthy controls have completely different metabolic signatures in their urine.
+
+
+2.Finding Top Cancer Biomarkers (Volcano Plot)
+Click Volcano Plot on the left menu.
+
+Keep the default settings and click Submit.
+
+What you see: Red dots appearing on the top-left and top-right of the plot. These are your key chemical biomarkers—molecules that are significantly higher or lower in cancer patients compared to healthy individuals.
+
+
+3. Publication-Style Heatmap
+Click Heatmap on the left menu.
+
+keep the default setting 
+
+Click Submit.
+
+What you see: A red-and-blue grid showing high vs. low concentrations of all metabolites across all 77 patient samples.
+
+
+donwolad the .zip file from the webpage which contain all the result avaliable
+
+
+Since you've completed the statistical pipeline and downloaded the results (Download.zip), the logical next phase is interpreting the output, drafting the project report, and mapping your key compounds to biological pathways.
+
+
+
+
+Step 1: Extract & Organize Your Main Files
+Unzip Download.zip and locate these essential files:
+
+Key CSV Files:plsda_vip.csv: Contains the Variable Importance in Projection (VIP) scores. Your top biomarker candidates are compounds with a VIP score $> 1.5$.
+
+volcano.csv / fold_change.csv: Lists fold changes and $p$-values to verify statistically significant features ($p < 0.05$).
+
+
+data_normalized.csv: Cleaned dataset used for all calculations.
+
+
+Key Visualizations:
+
+
+pls_score2d_0_dpi150.png: 2D PLS-DA plot showing clear class separation between Cancer and Control groups.
+
+volcano_0_dpi150.png / volcano_1_dpi150.png: Plots showing up-regulated vs. down-regulated metabolites.
+
+heatmap_1_dpi150.png: High-contrast heatmap detailing sample-level clustering.
+
+
+Step 2: Biological Pathway Mapping (KEGG / SMPDB)
+
+To turn these numbers into biological context:
+
+Open plsda_vip.csv and copy the top 10 to 15 metabolite names (e.g., specific amino acids, organic acids, or lipids).
+
+Go back to the MetaboAnalyst Home Page and select Pathway Analysis.
+
+Paste your list of top metabolites into the compound list box.
+
+list
+
+Succinate
+Creatine
+Glucose
+3-Hydroxybutyrate
+N,N-Dimethylglycine
+myo-Inositol
+Adipate
+Acetate
+Quinolinic acid
+
+
+
+Go back to metaboanalyst.ca and select Pathway Analysis.
+
+Set the input parameters:
+
+Input type: Compound list (names)
+
+Organism: Homo sapiens (human)
+
+Copy and paste the list above into the compound box.
+
+Click the blue Submit button at the bottom of the page.
+
+Compound Matching Page: MetaboAnalyst will show a table mapping your compound names to standardized IDs (HMDB / KEGG IDs).
+
+Review the list to verify that all 9 compounds matched correctly.
+
+Click Proceed (or Next).
+
+
+Select Pathway Library:
+
+Choose Homo sapiens (human) [KEGG] from the dropdown menu.
+
+Algorithms: Keep the defaults (Hypergeometric Test for Overrepresentation Analysis and Relative-betweenness Centrality for Pathway Topology Analysis).
+
+Click Submit / Proceed.
+
+
+What You'll Get NextOnce processed, 
+
+
+
+you'll see the Pathway Impact Overview
+
+ Plot:X-axis (Pathway Impact): How central these compounds are to the overall pathway structure.
+
+Y-axis ($-\log_{10}(p)$): How statistically significant the pathway enrichment is.
+
+
+
+Top Circles (Red/Dark Orange): The most significantly altered pathways in cancer patients versus controls (typically Synthesis and degradation of ketone bodies, TCA cycle, and Inositol phosphate metabolism).
+
+Click the Download button on that page to save the Pathway Overview Plot and the pathway_results.csv table to complete your final report figures!
+ or we can dowmlaod the .zip file containing all the results
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
